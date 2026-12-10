@@ -195,7 +195,6 @@ class PresetsWindow(Adw.ApplicationWindow):
         btn_menu = add_classes(Gtk.MenuButton(icon_name="view-more-symbolic"),
                                "ds-button-bare", "ds-text-secondary")
         btn_menu.set_has_frame(False)
-        btn_menu.set_name("btn-row-menu")
         btn_menu.set_valign(Gtk.Align.CENTER)
         btn_menu.set_menu_model(self._row_menu(index))
         box.append(btn_menu)
@@ -304,10 +303,10 @@ class PresetsWindow(Adw.ApplicationWindow):
         return Gdk.ContentProvider.new_for_value(ROW_DRAG_MARK)
 
     def _on_drag_begin(self, _source, _drag, row):
-        add_classes(row, "dragging")
+        add_classes(row, "ds-dragging")
 
     def _on_drag_end(self, _source, _drag, _delete, row):
-        row.remove_css_class("dragging")
+        row.remove_css_class("ds-dragging")
         self._set_drop_target(None)
         # Cleared on idle: a release that ends the drag may still arrive as
         # row-activated right after this, and has to find the drag still on.
@@ -331,11 +330,11 @@ class PresetsWindow(Adw.ApplicationWindow):
 
     def _set_drop_target(self, target):
         if self._drop_target:
-            self._drop_target[0].remove_css_class("drop-before")
-            self._drop_target[0].remove_css_class("drop-after")
+            self._drop_target[0].remove_css_class("ds-drop-before")
+            self._drop_target[0].remove_css_class("ds-drop-after")
         self._drop_target = target
         if target:
-            add_classes(target[0], "drop-" + target[1])
+            add_classes(target[0], "ds-drop-" + target[1])
 
     def _on_drag_motion(self, _target, _x, y):
         if self._drag_row is None:

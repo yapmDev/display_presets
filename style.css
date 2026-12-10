@@ -1,7 +1,7 @@
 /* ============================================================
    display-presets' layout, on top of the design system in base.css.
-   Only padding, margins and borders live here; colours, type and
-   components come from base.css through `ds-` classes.
+   Only padding and margins live here. No colour, border, radius or
+   state: the look is the one design every app shares, in base.css.
    Sizes come from base.css's closed set (spacing 2 4 8 12 16 20).
    ============================================================ */
 
@@ -34,29 +34,4 @@
 
 #bar-separator {
     margin: 4px 2px;
-}
-
-/* Drawn bare, but as big a target as any icon button: base.css's
-   control height, and square. The size goes on the menu button's inner
-   button node, with its padding zeroed to land on 30x30 exactly. */
-#btn-row-menu > button {
-    min-width: 30px;
-    min-height: 30px;
-    padding: 0;
-}
-
-/* ---- drag and drop ------------------------------------------ */
-
-/* The row being dragged stays in place, faded, until it is dropped. */
-#preset-row.dragging {
-    opacity: 0.4;
-}
-
-/* Where the drop will land: an accent line in the gap above or below. */
-#preset-row.drop-before {
-    box-shadow: 0 -3px 0 0 @ds_accent;
-}
-
-#preset-row.drop-after {
-    box-shadow: 0 3px 0 0 @ds_accent;
 }
