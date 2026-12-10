@@ -73,12 +73,15 @@ def _cli(args):
 def _gui():
     import gi
     gi.require_version("Gtk", "4.0")
-    from gi.repository import Gtk
+    gi.require_version("Adw", "1")
+    from gi.repository import Adw
     from window import PresetsWindow
 
     # One window at a time: opening the app again while it is up just
     # raises the window that is already there. No process outlives it.
-    app = Gtk.Application(application_id=APP_ID)
+    # An Adw.Application only for libadwaita's stylesheet, as its siblings
+    # and Lyra have it: the default GTK4 look on GNOME.
+    app = Adw.Application(application_id=APP_ID)
 
     def on_activate(app):
         win = app.get_active_window() or PresetsWindow(app)

@@ -18,7 +18,6 @@ ROW_DRAG_MARK = "display-presets/row"
 class PresetsWindow(Gtk.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Display Presets")
-        add_classes(self, "ds-window")
         self.set_default_size(*WINDOW_SIZE)
 
         self.presets = presets_mod.load()
@@ -368,8 +367,8 @@ class PresetsWindow(Gtk.ApplicationWindow):
     def _rename(self, preset):
         """A small modal window with the name to edit. GTK4 has no blocking
         dialog run(), so the answer comes back through `finish`."""
-        dialog = add_classes(Gtk.Window(title="Rename preset", transient_for=self,
-                                        modal=True, resizable=False), "ds-window")
+        dialog = Gtk.Window(title="Rename preset", transient_for=self,
+                            modal=True, resizable=False)
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         body.set_name("rename-body")
         dialog.set_child(body)
