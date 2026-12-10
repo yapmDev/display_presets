@@ -72,7 +72,7 @@ def _cli(args):
 
 def _gui():
     import gi
-    gi.require_version("Gtk", "3.0")
+    gi.require_version("Gtk", "4.0")
     from gi.repository import Gtk
     from window import PresetsWindow
 
@@ -82,7 +82,6 @@ def _gui():
 
     def on_activate(app):
         win = app.get_active_window() or PresetsWindow(app)
-        win.show_all()
         win.present()
 
     app.connect("activate", on_activate)

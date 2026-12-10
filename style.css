@@ -37,9 +37,9 @@
 }
 
 /* Drawn bare, but as big a target as any icon button: base.css's
-   control height, and square. GTK3 adds padding on top of min-width,
-   so the padding is zeroed to land on 30x30 exactly. */
-#btn-row-menu {
+   control height, and square. The size goes on the menu button's inner
+   button node, with its padding zeroed to land on 30x30 exactly. */
+#btn-row-menu > button {
     min-width: 30px;
     min-height: 30px;
     padding: 0;
