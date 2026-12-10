@@ -374,6 +374,9 @@ class PresetsWindow(Adw.ApplicationWindow):
         dialog run(), so the answer comes back through `finish`."""
         dialog = Adw.Window(title="Rename preset", transient_for=self,
                             modal=True, resizable=False)
+        # Any size request lifts Adw.Window's default minimum (360×200), which
+        # left blank space under a form this small; its content sizes it.
+        dialog.set_size_request(-1, 1)
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         body.set_name("rename-body")
         # The frame Lyra has: a flat header bar on the window's own ground, no
