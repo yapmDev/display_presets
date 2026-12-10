@@ -1,7 +1,8 @@
 import gi
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
-from gi.repository import Gtk, Gdk, Gio, GLib, GObject, Pango
+gi.require_version("Adw", "1")
+from gi.repository import Adw, Gtk, Gdk, Gio, GLib, GObject, Pango
 from pathlib import Path
 import subprocess
 import displays
@@ -15,7 +16,7 @@ WINDOW_SIZE = (440, 420)
 ROW_DRAG_MARK = "display-presets/row"
 
 
-class PresetsWindow(Gtk.ApplicationWindow):
+class PresetsWindow(Adw.ApplicationWindow):
     def __init__(self, app):
         super().__init__(application=app, title="Display Presets")
         self.set_default_size(*WINDOW_SIZE)
@@ -62,7 +63,11 @@ class PresetsWindow(Gtk.ApplicationWindow):
 
     def _build_ui(self):
         root = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
-        self.set_child(root)
+        # The frame Lyra has: a flat header bar on the window's own ground, no
+        # separator line under it — what Adw.ToolbarView gives by default.
+        toolbar = Adw.ToolbarView(content=root)
+        toolbar.add_top_bar(Adw.HeaderBar())
+        self.set_content(toolbar)
 
         scroller = add_classes(Gtk.ScrolledWindow(), "ds-transparent")
         scroller.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
@@ -367,11 +372,15 @@ class PresetsWindow(Gtk.ApplicationWindow):
     def _rename(self, preset):
         """A small modal window with the name to edit. GTK4 has no blocking
         dialog run(), so the answer comes back through `finish`."""
-        dialog = Gtk.Window(title="Rename preset", transient_for=self,
+        dialog = Adw.Window(title="Rename preset", transient_for=self,
                             modal=True, resizable=False)
         body = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12)
         body.set_name("rename-body")
-        dialog.set_child(body)
+        # The frame Lyra has: a flat header bar on the window's own ground, no
+        # separator line under it — what Adw.ToolbarView gives by default.
+        toolbar = Adw.ToolbarView(content=body)
+        toolbar.add_top_bar(Adw.HeaderBar())
+        dialog.set_content(toolbar)
         entry = add_classes(Gtk.Entry(text=preset["name"]), "ds-entry")
         entry.set_width_chars(28)
         body.append(entry)
